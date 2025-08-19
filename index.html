@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آدمکش کارتونی حرفه‌ای</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Tahoma', sans-serif;
+    background: linear-gradient(to bottom, #1a1a1a, #333);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    background: #222;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    color: #ff4757;
+    text-shadow: 1px 1px 5px #000;
+  }
+
+  select, button {
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+  }
+
+  select {
+    width: 60%;
+  }
+
+  button {
+    background: #ff4757;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ff6b81;
+  }
+
+  .result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    color: #1dd1a1;
+  }
+
+  .character {
+    margin-top: 20px;
+    width: 150px;
+    height: 150px;
+    display: inline-block;
+    background-size: cover;
+    border-radius: 50%;
+    border: 3px solid #ff4757;
+    transition: transform 0.3s;
+  }
+
+  .character:hover {
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>انتخاب آدمکش کارتونی</h1>
+
+  <label for="characterSelect">شخصیت:</label>
+  <select id="characterSelect">
+    <option value="">انتخاب شخصیت</option>
+    <option value="hitman1">آدمکش خفن</option>
+    <option value="hitman2">آدمکش مرموز</option>
+    <option value="hitman3">آدمکش سریع</option>
+  </select>
+  <br>
+
+  <label for="weaponSelect">ابزار:</label>
+  <select id="weaponSelect">
+    <option value="">انتخاب ابزار</option>
+    <option value="knife">چاقو</option>
+    <option value="gun">تفنگ</option>
+    <option value="bow">کمان</option>
+  </select>
+  <br>
+
+  <button onclick="startMission()">شروع مأموریت</button>
+
+  <div class="result" id="result"></div>
+  <div class="character" id="characterImage"></div>
+</div>
+
+<script>
+  const characters = {
+    hitman1: 'https://i.imgur.com/6Jf4f2K.png', // نمونه کارتونی
+    hitman2: 'https://i.imgur.com/3N3v6ZK.png',
+    hitman3: 'https://i.imgur.com/4qZ6yLs.png'
+  };
+
+  const weapons = {
+    knife: 'چاقو تیز و سریع',
+    gun: 'تفنگ دقیق',
+    bow: 'کمان مرموز'
+  };
+
+  function startMission() {
+    const charSelect = document.getElementById('characterSelect').value;
+    const weaponSelect = document.getElementById('weaponSelect').value;
+    const resultDiv = document.getElementById('result');
+    const charImage = document.getElementById('characterImage');
+
+    if (!charSelect || !weaponSelect) {
+      resultDiv.textContent = 'لطفاً شخصیت و ابزار را انتخاب کنید.';
+      charImage.style.backgroundImage = '';
+      return;
+    }
+
+    charImage.style.backgroundImage = `url(${characters[charSelect]})`;
+    resultDiv.textContent = `شما "${charSelect}" را با ابزار "${weapons[weaponSelect]}" انتخاب کردید! مأموریت شروع شد 🎯`;
+  }
+</script>
+
+</body>
+</html>
